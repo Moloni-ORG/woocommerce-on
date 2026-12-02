@@ -159,8 +159,7 @@ class Documents
         $this->documentTotal = 0;
         $this->documentExchageTotal = 0;
 
-        $this->currencyExchangeId = 0;
-        $this->currencyExchangeExchange = 0;
+        /** The currency exchange is kept: the cloned lines already have their prices converted with it */
 
         $this->relatedDocuments = [];
     }
