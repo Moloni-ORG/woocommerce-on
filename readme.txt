@@ -2,7 +2,7 @@
 Contributors: molonidevteam
 Requires Plugins: woocommerce
 Tags: invoicing, orders
-Stable tag: 4.0.15
+Stable tag: 4.0.16
 Tested up to: 7.0
 WC tested up to: 10.7.0
 Requires PHP: 7.2
@@ -58,6 +58,10 @@ This plugin can be installed via FTP or using the WordPress plugin installer.
  Released plugin version 4.0.00.
 
 == Changelog ==
+= 4.0.16=
+* Fix the Bill of Lading for orders with services, shipping or fees: it now only carries the goods, so it is no longer rejected and the main document is issued again. Orders with only services skip the Bill of Lading.
+* Fix the Bill of Lading for orders in a foreign currency, which stayed as a draft and blocked the main document.
+
 = 4.0.15=
 * Connect the store to Moloni ON by logging in, without creating an API client or copying keys. Stores already connected stay connected. New connections require HTTPS.
 * Fix automatic documents failing for shops whose Invoice-Receipt setting was saved by versions 3.0.23 to 4.0.04. When the document type is unknown, the log now names it instead of showing an unrelated request.
