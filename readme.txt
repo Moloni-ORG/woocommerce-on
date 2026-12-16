@@ -61,6 +61,7 @@ Released plugin version 4.0.00.
 = 4.0.17 =
 * Name the payment method in Moloni ON after the WooCommerce payment gateway, so gateways that add details to the order's payment title (such as PayPal with the buyer's email) no longer create a new payment method for every buyer.
 * New filter added: moloni_on_after_order_payment_setName.
+* Fix duplicate payment methods being created in Moloni ON when several orders were completed at once (bulk status change), which could fill the account up to its payment method limit.
 
 = 4.0.16 =
 * Fix the Bill of Lading for orders with services, shipping or fees: it now only carries the goods, so it is no longer rejected and the main document is issued again. Orders with only services skip the Bill of Lading.
