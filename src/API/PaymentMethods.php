@@ -34,15 +34,10 @@ class PaymentMethods extends EndpointAbstract
      */
     public static function queryPaymentMethods(?array $variables = []): array
     {
-        $action = 'paymentMethods';
+        // No cache: the result depends on the name search, and a stale list made bulk status changes create duplicates
+        $query = self::loadQuery('paymentMethods');
 
-        if (empty(self::$responseCache[$action])) {
-            $query = self::loadQuery($action);
-
-            self::$responseCache[$action] = Curl::complex($action, $query, $variables);
-        }
-
-        return self::$responseCache[$action];
+        return Curl::complex('paymentMethods', $query, $variables);
     }
 
     /**

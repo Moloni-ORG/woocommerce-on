@@ -2,7 +2,7 @@
 Contributors: molonidevteam
 Requires Plugins: woocommerce
 Tags: invoicing, orders
-Stable tag: 4.0.16
+Stable tag: 4.0.17
 Tested up to: 7.0
 WC tested up to: 10.7.0
 Requires PHP: 7.2
@@ -55,36 +55,41 @@ This plugin can be installed via FTP or using the WordPress plugin installer.
 
 == Upgrade Notice ==
 = 4.0.00 =
- Released plugin version 4.0.00.
+Released plugin version 4.0.00.
 
 == Changelog ==
-= 4.0.16=
+= 4.0.17 =
+* Name the payment method in Moloni ON after the WooCommerce payment gateway, so gateways that add details to the order's payment title (such as PayPal with the buyer's email) no longer create a new payment method for every buyer.
+* New filter added: moloni_on_after_order_payment_setName.
+* Fix duplicate payment methods being created in Moloni ON when several orders were completed at once (bulk status change), which could fill the account up to its payment method limit.
+
+= 4.0.16 =
 * Fix the Bill of Lading for orders with services, shipping or fees: it now only carries the goods, so it is no longer rejected and the main document is issued again. Orders with only services skip the Bill of Lading.
 * Fix the Bill of Lading for orders in a foreign currency, which stayed as a draft and blocked the main document.
 
-= 4.0.15=
+= 4.0.15 =
 * Connect the store to Moloni ON by logging in, without creating an API client or copying keys. Stores already connected stay connected. New connections require HTTPS.
 * Fix automatic documents failing for shops whose Invoice-Receipt setting was saved by versions 3.0.23 to 4.0.04. When the document type is unknown, the log now names it instead of showing an unrelated request.
 
-= 4.0.14=
+= 4.0.14 =
 * Install a single Moloni ON Product webhook instead of one per operation, so the plugin uses fewer webhooks from the plan's quota. Existing shops switch to it the next time they save the automation settings or reinstall the webhooks.
 
-= 4.0.13=
+= 4.0.13 =
 * Create the shipping and fee products with a fixed name, so they no longer keep the first order's shipping method or fee name forever.
 
-= 4.0.12=
+= 4.0.12 =
 * Skip product creation when the Moloni ON plan's product limit is reached, instead of failing the sync.
 
-= 4.0.11=
+= 4.0.11 =
 * Fix product sync failing for products that already have documents associated.
 
-= 4.0.09=
+= 4.0.09 =
 * Use company fiscal zone for document.
 
-= 4.0.08=
+= 4.0.08 =
 * Fix 0% tax issue.
 
-= 4.0.07=
+= 4.0.07 =
 * Remove PSR/log dependency.
 
 = 4.0.06 =
@@ -98,7 +103,6 @@ This plugin can be installed via FTP or using the WordPress plugin installer.
 * New filter added.
 * Fix in customer search.
 
-== Changelog ==
 = 4.0.03 =
 * Fix price decimal length issue.
 
