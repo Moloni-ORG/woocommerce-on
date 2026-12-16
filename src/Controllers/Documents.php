@@ -1002,7 +1002,17 @@ class Documents
      */
     public function setPaymentMethod(): Documents
     {
-        $paymentMethodName = $this->order->get_payment_method_title();
+        $gateways = WC()->payment_gateways()->payment_gateways();
+        $gateway = $gateways[$this->order->get_payment_method()] ?? null;
+
+        // The order's stored title can be dynamic (e.g. "PayPal - buyer@email"); the gateway setting is stable
+        $paymentMethodName = $gateway ? $gateway->get_option('title') : '';
+
+        if (empty($paymentMethodName)) {
+            $paymentMethodName = $this->order->get_payment_method_title();
+        }
+
+        $paymentMethodName = apply_filters('moloni_on_after_order_payment_setName', $paymentMethodName, $this->order);
 
         if (!empty($paymentMethodName)) {
             $paymentMethod = new Payment($paymentMethodName);
