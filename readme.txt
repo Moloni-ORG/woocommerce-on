@@ -2,7 +2,7 @@
 Contributors: molonidevteam
 Requires Plugins: woocommerce
 Tags: invoicing, orders
-Stable tag: 4.0.16
+Stable tag: 4.0.17
 Tested up to: 7.0
 WC tested up to: 10.7.0
 Requires PHP: 7.2
@@ -58,6 +58,10 @@ This plugin can be installed via FTP or using the WordPress plugin installer.
  Released plugin version 4.0.00.
 
 == Changelog ==
+= 4.0.17 =
+* Name the payment method in Moloni ON after the WooCommerce payment gateway, so gateways that add details to the order's payment title (such as PayPal with the buyer's email) no longer create a new payment method for every buyer.
+* New filter added: moloni_on_after_order_payment_setName.
+
 = 4.0.16=
 * Fix the Bill of Lading for orders with services, shipping or fees: it now only carries the goods, so it is no longer rejected and the main document is issued again. Orders with only services skip the Bill of Lading.
 * Fix the Bill of Lading for orders in a foreign currency, which stayed as a draft and blocked the main document.
