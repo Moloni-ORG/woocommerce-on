@@ -64,6 +64,12 @@ class Curl
 
         self::$logs[] = $log;
 
+        // An empty or non-JSON body (timeout, 5xx page) must fail like any API error, not return null
+        if (!is_array($parsed)) {
+            // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped
+            throw new APIExeption(__('Oops, an error was encountered...', 'moloni-on'), $log);
+        }
+
         if (empty($parsed['errors']) && empty($parsed['data'][$action]['errors'])) {
             return $parsed;
         }
