@@ -168,12 +168,19 @@ abstract class VariantHelperAbstract
 
     protected function findInCode(array $array, string $needle)
     {
-        $needle = $this->cleanReferenceString($needle);
+        $code = $this->cleanReferenceString($needle);
 
         foreach ($array as $value) {
             $value['code'] = $this->cleanReferenceString($value['code']);
 
-            if ($value['code'] === $needle) {
+            if ($value['code'] === $code) {
+                return $value;
+            }
+        }
+
+        /** The merchant may have created the value by hand with another code */
+        foreach ($array as $value) {
+            if (trim($value['value']) === trim($needle)) {
                 return $value;
             }
         }
@@ -183,7 +190,17 @@ abstract class VariantHelperAbstract
 
     protected function cleanReferenceString(string $string, int $truncate = 30): string
     {
-        return substr($this->cleanCodeString($string), 0, $truncate);
+        $code = $this->cleanCodeString($string);
+
+        /**
+         * Names without latin characters (e.g. arabic) are cleaned to nothing, and the API requires a code.
+         * It must stay latin: it ends up in the variant reference, and SAF-T drops any other character.
+         */
+        if ($code === '') {
+            $code = strtoupper(substr(md5(wc_strtoupper(trim($string))), 0, 8));
+        }
+
+        return substr($code, 0, $truncate);
     }
 
     protected function cleanCodeString(string $string): string
