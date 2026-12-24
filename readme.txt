@@ -2,7 +2,7 @@
 Contributors: molonidevteam
 Requires Plugins: woocommerce
 Tags: invoicing, orders
-Stable tag: 4.0.18
+Stable tag: 4.0.19
 Tested up to: 7.0
 WC tested up to: 10.7.0
 Requires PHP: 7.2
@@ -58,6 +58,10 @@ This plugin can be installed via FTP or using the WordPress plugin installer.
 Released plugin version 4.0.00.
 
 == Changelog ==
+= 4.0.19 =
+* Fix documents and products failing for variable products whose attribute values have no latin characters (such as Arabic, Russian or Chinese).
+* Attribute values created by hand in Moloni ON are now also matched by name.
+
 = 4.0.18 =
 * Fix a critical error in the WordPress admin when the Moloni ON API is unavailable or returns an invalid response. The plugin now reports it as a regular API error.
 
