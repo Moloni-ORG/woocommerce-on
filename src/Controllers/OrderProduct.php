@@ -223,7 +223,7 @@ class OrderProduct
 
         if ($this->orderProduct->get_variation_id() > 0) {
             $product = wc_get_product($this->orderProduct->get_variation_id());
-            $attributes = $product->get_attributes();
+            $attributes = $product ? $product->get_attributes() : [];
 
             if (is_array($attributes) && !empty($attributes)) {
                 $summary = wc_get_formatted_variation($attributes, true);

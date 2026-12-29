@@ -3,6 +3,7 @@
 namespace MoloniOn\Hooks;
 
 use Exception;
+use Throwable;
 use MoloniOn\API\Companies;
 use MoloniOn\API\Products;
 use MoloniOn\Context;
@@ -100,10 +101,11 @@ class Ajax
             );
 
             $response = ['valid' => 0, 'message' => $e->getMessage(), 'data' => $e->getData()];
-        } catch (Exception $e) {
-            Context::logger()->critical(__("Fatal error", 'moloni-on'), [
+        } catch (Throwable $e) {
+            Context::logger()->critical(__("Fatal error", 'moloni-on') . " ($orderName)", [
                 'tag' => 'ajax:document:create:fatalerror',
-                'message' => $e->getMessage()
+                'message' => $e->getMessage(),
+                'file' => $e->getFile() . ':' . $e->getLine()
             ]);
 
             $response = ['valid' => 0, 'message' => $e->getMessage()];

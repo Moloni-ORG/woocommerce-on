@@ -957,6 +957,12 @@ class Documents
                 );
             }
 
+            if (empty((float)$result['exchange'])) {
+                $pair = ($this->company['currency']['iso4217'] ?? '?') . ' > ' . $this->order->get_currency();
+
+                throw new DocumentError(__('Error fetching exchange rate', 'moloni-on') . " ($pair)");
+            }
+
             $this->currencyExchangeId = (int)$result['currencyExchangeId'];
             $this->currencyExchangeExchange = (float)$result['exchange'];
 

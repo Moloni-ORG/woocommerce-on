@@ -2,13 +2,14 @@
 
 namespace MoloniOn\Hooks;
 
-use Exception;
+use Throwable;
 use MoloniOn\Enums\Boolean;
 use MoloniOn\Exceptions\DocumentError;
 use MoloniOn\Exceptions\DocumentWarning;
 use MoloniOn\Notice;
 use MoloniOn\Plugin;
 use MoloniOn\Services\Mails\DocumentFailed;
+use MoloniOn\Services\Mails\DocumentWarning as DocumentWarningMail;
 use MoloniOn\Services\Orders\CreateMoloniDocument;
 use MoloniOn\Start;
 use MoloniOn\Context;
@@ -68,30 +69,27 @@ class OrderStatusChanged
 
             $this->throwMessages($service);
         } catch (DocumentWarning $e) {
-            $this->sendWarningEmail($orderName);
-
             // Translators: %1$s is the order name.
             $message = sprintf(__('There was an warning when generating the document (%1$s)', 'moloni-on'), $orderName);
             $message .= ' </br>';
             $message .= $e->getMessage();
 
-            Notice::addmessagecustom(htmlentities($e->getError()));
-
+            // Log first, so a failure while sending the email can't lose it
             Context::logger()->alert($message, [
                     'tag' => 'automatic:document:create:complete:warning',
                     'message' => $e->getMessage(),
                     'data' => $e->getData()
                 ]
             );
-        } catch (DocumentError $e) {
-            $this->sendErrorEmail($orderName);
 
+            Notice::addmessagecustom(htmlentities($e->getError()));
+
+            $this->sendWarningEmail($orderName);
+        } catch (DocumentError $e) {
             // Translators: %1$s is the order name.
             $message = sprintf(__('There was an error when generating the document (%1$s)', 'moloni-on'), $orderName);
             $message .= ' </br>';
             $message .= wp_strip_all_tags($e->getMessage());
-
-            Notice::addmessagecustom(htmlentities($e->getError()));
 
             Context::logger()->error($message, [
                     'tag' => 'automatic:document:create:complete:error',
@@ -99,11 +97,18 @@ class OrderStatusChanged
                     'data' => $e->getData()
                 ]
             );
-        } catch (Exception $ex) {
-            Context::logger()->critical(__("Fatal error", 'moloni-on'), [
+
+            Notice::addmessagecustom(htmlentities($e->getError()));
+
+            $this->sendErrorEmail($orderName);
+        } catch (Throwable $e) {
+            Context::logger()->critical(__("Fatal error", 'moloni-on') . " ($orderName)", [
                 'tag' => 'automatic:document:create:complete:fatalerror',
-                'message' => $ex->getMessage()
+                'message' => $e->getMessage(),
+                'file' => $e->getFile() . ':' . $e->getLine()
             ]);
+
+            $this->sendErrorEmail($orderName);
         }
     }
 
@@ -114,7 +119,7 @@ class OrderStatusChanged
         $alertEmail = Context::settings()->getString('alert_email');
 
         if (!empty($alertEmail)) {
-            new DocumentWarning($alertEmail, $orderName);
+            new DocumentWarningMail($alertEmail, $orderName);
         }
     }
 

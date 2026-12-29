@@ -2,6 +2,7 @@
 
 namespace MoloniOn;
 
+use Throwable;
 use MoloniOn\Enums\Boolean;
 use MoloniOn\Exceptions\APIExeption;
 use MoloniOn\Exceptions\Core\MoloniException;
@@ -206,6 +207,14 @@ class Plugin
             );
 
             throw $e;
+        } catch (Throwable $e) {
+            Context::logger()->critical(__("Fatal error", 'moloni-on') . " ($orderName)", [
+                'tag' => 'service:document:create:manual:fatalerror',
+                'message' => $e->getMessage(),
+                'file' => $e->getFile() . ':' . $e->getLine()
+            ]);
+
+            throw new DocumentError(__("Fatal error", 'moloni-on'), ['message' => $e->getMessage()]);
         }
 
         if ($service->getDocumentId() > 0) {
