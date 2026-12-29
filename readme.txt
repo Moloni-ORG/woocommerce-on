@@ -2,7 +2,7 @@
 Contributors: molonidevteam
 Requires Plugins: woocommerce
 Tags: invoicing, orders
-Stable tag: 4.0.19
+Stable tag: 4.0.20
 Tested up to: 7.0
 WC tested up to: 10.7.0
 Requires PHP: 7.2
@@ -58,6 +58,12 @@ This plugin can be installed via FTP or using the WordPress plugin installer.
 Released plugin version 4.0.00.
 
 == Changelog ==
+= 4.0.20 =
+* Fix document failures that left no error in the plugin logs: critical errors are now logged with the order number, and large error details no longer prevent the log from being saved.
+* Fix a critical error when the order has a deleted variation, when there is no exchange rate for the order's currency, or when a fee has tax but no amount.
+* The tax rate of order fees is now calculated from the fee total, so fees edited in the order get the correct rate.
+* Fix the warning email for automatic documents, which was never sent. Stores with an alert email now also receive one on critical errors.
+
 = 4.0.19 =
 * Fix documents and products failing for variable products whose attribute values have no latin characters (such as Arabic, Russian or Chinese).
 * Attribute values created by hand in Moloni ON are now also matched by name.
