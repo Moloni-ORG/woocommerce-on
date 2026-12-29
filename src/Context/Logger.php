@@ -7,6 +7,9 @@ use MoloniOn\Enums\LogLevel;
 
 final class Logger
 {
+    /** The context column is a TEXT (65535 bytes) and $wpdb silently refuses to insert anything longer */
+    private const MAX_CONTEXT_LENGTH = 65000;
+
     /**
      * System is unusable.
      *
@@ -134,9 +137,24 @@ final class Logger
                 'log_level' => $level,
                 'company_id' => Context::$MOLONI_ON_COMPANY_ID ?? 0,
                 'message' => $message,
-                'context' => json_encode($context),
+                'context' => $this->encodeContext($context),
                 'created_at' => gmdate('Y-m-d H:i:s')
             ]
         );
+    }
+
+    private function encodeContext(array $context): string
+    {
+        $encoded = (string)wp_json_encode($context);
+
+        if (strlen($encoded) <= self::MAX_CONTEXT_LENGTH) {
+            return $encoded;
+        }
+
+        /** Keep both ends: the API errors come last. Encoding it again can double its size */
+        return (string)wp_json_encode([
+            'tag' => $context['tag'] ?? '',
+            'truncated' => substr($encoded, 0, 15000) . ' [...] ' . substr($encoded, -15000)
+        ]);
     }
 }
